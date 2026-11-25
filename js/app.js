@@ -228,7 +228,12 @@ function getPeriodTime(period) {
   if (period === '전교시') return '전일';
   return period;
 }
-function getTypeBadge(type) {
+// 회차별 담당 교수 (교수 변경 공지로 item.professor가 지정된 회차는 과목 담당교수보다 우선)
+function getItemProfessor(item, course) {
+  return item.professor || course.professor;
+}
+function getTypeBadge(type, online) {
+  if (online)             return '<span class="type-badge qna"><i class="fas fa-video"></i> 온라인 ZOOM</span>';
   if (type === 'offline') return '<span class="type-badge offline"><i class="fas fa-building"></i> 오프라인</span>';
   if (type === 'qna')     return '<span class="type-badge qna"><i class="fas fa-video"></i> 화상Q&A</span>';
   return '';
@@ -851,7 +856,7 @@ function renderQnaWeeklyView(items, studentNames) {
                   ${isTodayI ? '<span class="qna-today-dot">TODAY</span>' : ''}
                   <div class="qna-tbl-cname" onclick="showCourseDetail('${safeCourseName}')">${item.course}</div>
                   <div class="qna-tbl-cmeta">
-                    <span><i class="fas fa-user-tie"></i> ${course.professor} 교수</span>
+                    <span><i class="fas fa-user-tie"></i> ${getItemProfessor(item, course)} 교수</span>
                     <span class="qna-tbl-session">${item.sessionNo}/3회차</span>
                   </div>
                   ${enrolled.length > 0 ? `<div class="qna-tbl-chips">${enrolled.map(s=>`<span class="qna-student-chip" onclick="showStudentInfoPopup('${s.name}',event)">${s.name}</span>`).join('')}</div>` : ''}
@@ -880,7 +885,7 @@ function renderQnaWeeklyView(items, studentNames) {
                   ${isTodayI ? '<span class="qna-today-dot">TODAY</span>' : ''}
                   <div class="qna-tbl-cname" onclick="showCourseDetail('${safeCourseName}')">${item.course}</div>
                   <div class="qna-tbl-cmeta">
-                    <span><i class="fas fa-user-tie"></i> ${course.professor} 교수</span>
+                    <span><i class="fas fa-user-tie"></i> ${getItemProfessor(item, course)} 교수</span>
                     <span class="qna-tbl-session">${item.sessionNo}/3회차</span>
                   </div>
                   ${enrolled.length > 0 ? `<div class="qna-tbl-chips">${enrolled.map(s=>`<span class="qna-student-chip" onclick="showStudentInfoPopup('${s.name}',event)">${s.name}</span>`).join('')}</div>` : ''}
@@ -1053,7 +1058,7 @@ function renderSummerItem(item, studentNames) {
       <div class="session-label">${item.sessionNo}/${item.total}회차 · 전체 ${allStudents.length}명</div>
       ${studentTags}
     </div>
-    ${getTypeBadge(item.type)}
+    ${getTypeBadge(item.type, item.online)}
   </div>`;
 }
 
@@ -1115,11 +1120,11 @@ function renderScheduleItem(item, studentNames) {
       ${hasRoster
         ? `<div class="course-name-label si-clickable" onclick="toggleCourseStudentPopup(event, '${safeCourseName}')">${item.course} <i class="fas fa-users tt-students-icon"></i></div>`
         : `<div class="course-name-label">${item.course}</div>`}
-      <div class="professor-label"><i class="fas fa-user-tie"></i> ${course.professor} 교수</div>
+      <div class="professor-label"><i class="fas fa-user-tie"></i> ${getItemProfessor(item, course)} 교수</div>
       <div class="session-label">${item.sessionNo}/${item.type === 'qna' ? 3 : course.total}회차${totalTxt}</div>
       ${studentTags}
     </div>
-    ${getTypeBadge(item.type)}
+    ${getTypeBadge(item.type, item.online)}
   </div>`;
 }
 
@@ -1390,10 +1395,10 @@ function renderTimetableItem(item) {
       ${hasRoster
         ? `<div class="course-name-label si-clickable" onclick="toggleCourseStudentPopup(event, '${safeCourseName}')">${item.course} <i class="fas fa-users tt-students-icon"></i></div>`
         : `<div class="course-name-label">${item.course}</div>`}
-      <div class="professor-label"><i class="fas fa-user-tie"></i> ${course.professor} 교수</div>
+      <div class="professor-label"><i class="fas fa-user-tie"></i> ${getItemProfessor(item, course)} 교수</div>
       <div class="session-label">${item.sessionNo}/${item.type === 'qna' ? 3 : course.total}회차${totalTxt}</div>
     </div>
-    ${getTypeBadge(item.type)}
+    ${getTypeBadge(item.type, item.online)}
   </div>`;
 }
 
@@ -1690,7 +1695,8 @@ window.showCourseDetail = function(courseName) {
     return `<div class="cd-schedule-item ${item.type}">
       <strong>${formatDateShort(item.date)}</strong>
       &nbsp;·&nbsp; ${period.label} (${item.time || period.time || ''})
-      &nbsp; ${getTypeBadge(item.type)}
+      ${item.professor ? `&nbsp;·&nbsp; ${item.professor} 교수` : ''}
+      &nbsp; ${getTypeBadge(item.type, item.online)}
     </div>`;
   }).join('');
 
@@ -1772,7 +1778,7 @@ window.exportScheduleToExcel = function() {
     const period = CLASS_PERIODS[item.period] || { label: item.period, time: item.time || '' };
     const course = COURSES[item.course] || { professor: '-', total: '?' };
 
-    const typeLabel = item.type === 'qna' ? '화상Q&A' : (item.type === 'exam' ? '시험' : '오프라인');
+    const typeLabel = item.type === 'qna' ? '화상Q&A' : (item.type === 'exam' ? '시험' : (item.online ? '온라인 ZOOM' : '오프라인'));
 
     // 해당 수업을 수강하는 선택 원우 목록
     const enrolled = names.filter(n => {
@@ -1787,7 +1793,7 @@ window.exportScheduleToExcel = function() {
       period.label,
       item.time || period.time || '',
       item.course,
-      course.professor,
+      getItemProfessor(item, course),
       `${item.sessionNo}/${item.type === 'qna' ? 3 : course.total}회차`,
       typeLabel,
       enrolled.join(', ')
@@ -2350,14 +2356,14 @@ function renderDqResult(dateStr, selectedSlots) {
       </div>`;
     }
 
-    const typeBadge = getTypeBadge(item.type);
+    const typeBadge = getTypeBadge(item.type, item.online);
     const pi = CLASS_PERIODS[item.period] || { label: item.period };
     const timeDisp = item.time || pi.time || '';
     return `<div class="dq-course-card" style="border-left:4px solid ${course.color || '#2563b0'}">
       <div class="dq-course-top">
         <div class="dq-course-info">
           <span class="dq-course-name" onclick="showCourseDetail('${item.course.replace(/'/g,"\\'")}')">${item.course}</span>
-          <span class="dq-course-prof"><i class="fas fa-user-tie"></i> ${course.professor} 교수${isMulti ? ' · ' + pi.label + (timeDisp ? ' ' + timeDisp : '') : ''}</span>
+          <span class="dq-course-prof"><i class="fas fa-user-tie"></i> ${getItemProfessor(item, course)} 교수${isMulti ? ' · ' + pi.label + (timeDisp ? ' ' + timeDisp : '') : ''}</span>
         </div>
         <div class="dq-course-badges">${typeBadge}<span class="dq-enroll-count"><i class="fas fa-users"></i> ${enrolled.length}명</span></div>
       </div>
@@ -2396,12 +2402,12 @@ window.exportDqToExcel = function() {
     const pi       = CLASS_PERIODS[item.period] || { label: item.period };
     const timeStr  = item.time || pi.time || '';
     const typeStr  = item.isExam ? getExamLabel(item)
-                   : (item.type === 'qna' ? '화상Q&A' : '오프라인');
+                   : (item.type === 'qna' ? '화상Q&A' : (item.online ? '온라인 ZOOM' : '오프라인'));
     if (enrolled.length === 0) {
-      sheet1Data.push([d.dateLabel, timeStr, item.course, course.professor, typeStr, '']);
+      sheet1Data.push([d.dateLabel, timeStr, item.course, getItemProfessor(item, course), typeStr, '']);
     } else {
       enrolled.forEach(s => {
-        sheet1Data.push([d.dateLabel, timeStr, item.course, course.professor, typeStr, s.name]);
+        sheet1Data.push([d.dateLabel, timeStr, item.course, getItemProfessor(item, course), typeStr, s.name]);
       });
     }
   });
@@ -2416,7 +2422,7 @@ window.exportDqToExcel = function() {
       const pi      = CLASS_PERIODS[item.period] || { label: item.period };
       const timeStr = item.time || pi.time || '';
       const typeStr = item.isExam ? getExamLabel(item)
-                    : (item.type === 'qna' ? '화상Q&A' : '오프라인');
+                    : (item.type === 'qna' ? '화상Q&A' : (item.online ? '온라인 ZOOM' : '오프라인'));
       sheet2Data.push([name, cName, timeStr, typeStr]);
     });
   });

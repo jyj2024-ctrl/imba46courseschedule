@@ -862,7 +862,6 @@ const FALL_SCHEDULE = [
   // ===== 2026-10-10 =====
   { date: "2026-10-10", period: "0교시", course: "창업실무론", sessionNo: 6, type: "offline" },
   // ===== 2026-10-17 =====
-  { date: "2026-10-17", period: "0교시", course: "창업실무론", sessionNo: 7, type: "offline" },
   { date: "2026-10-17", period: "1교시", course: "재무회계론", sessionNo: 2, type: "offline" },
   { date: "2026-10-17", period: "1교시", course: "재무의이해", sessionNo: 2, type: "offline" },
   { date: "2026-10-17", period: "1교시", course: "마케팅믹스론", sessionNo: 3, type: "offline" },
@@ -913,7 +912,7 @@ const FALL_SCHEDULE = [
   // ===== 2026-10-31 =====
   { date: "2026-10-31", period: "0교시", course: "창업실무론", sessionNo: 8, type: "offline" },
   { date: "2026-10-31", period: "1교시", course: "최신정보시스템사례와전략", sessionNo: 3, type: "offline" },
-  { date: "2026-10-31", period: "1교시", course: "인적자원전략론", sessionNo: 3, type: "offline" },
+  // 12차 업데이트(26.10.26): 10/31 1교시 인적자원전략론(3회차) 휴강
   { date: "2026-10-31", period: "1교시", course: "글로벌비즈니스협상론", sessionNo: 4, type: "offline" },
   { date: "2026-10-31", period: "1교시", course: "소비자경험관리", sessionNo: 4, type: "offline" },
   { date: "2026-10-31", period: "1교시", course: "조직행동론", sessionNo: 3, type: "offline" },
@@ -921,7 +920,6 @@ const FALL_SCHEDULE = [
   { date: "2026-10-31", period: "2교시", course: "마케팅관리론(2분반)", sessionNo: 2, type: "offline" },
   { date: "2026-10-31", period: "2교시", course: "국제경영론", sessionNo: 3, type: "offline" },
   { date: "2026-10-31", period: "2교시", course: "증권투자의이해", sessionNo: 2, type: "offline" },
-  { date: "2026-10-31", period: "3교시", course: "재무제표분석론", sessionNo: 3, type: "offline" },
   { date: "2026-10-31", period: "3교시", course: "글로벌금융시장", sessionNo: 4, type: "offline" },
   { date: "2026-10-31", period: "3교시", course: "빅데이터분석론", sessionNo: 3, type: "offline" },
   { date: "2026-10-31", period: "4교시", course: "경영자를위한데이터분석및통계적사고", sessionNo: 3, type: "offline" },
@@ -942,6 +940,8 @@ const FALL_SCHEDULE = [
   { date: "2026-11-07", period: "3교시", course: "금융시장과금융기관의변화", sessionNo: 2, type: "offline" },
   { date: "2026-11-07", period: "3교시", course: "회계와기업경영", sessionNo: 4, type: "offline" },
   { date: "2026-11-07", period: "4교시", course: "재무의이해", sessionNo: 3, type: "offline" },
+  // ===== 2026-11-08 (일) — 창업실무론 보강 (온라인 ZOOM) =====
+  { date: "2026-11-08", period: "보강", time: "20:00~21:50", course: "창업실무론", sessionNo: 7, type: "offline", online: true, note: "온라인 ZOOM" }, // 11차 업데이트(26.10.12): 10/17 0교시 → 11/8(일) 20:00~21:50 온라인 ZOOM으로 일정 변경
   // ===== 2026-11-14 =====
   { date: "2026-11-14", period: "0교시", course: "창업실무론", sessionNo: 10, type: "offline" },
   { date: "2026-11-14", period: "1교시", course: "경영전략론", sessionNo: 3, type: "offline" },
@@ -957,7 +957,7 @@ const FALL_SCHEDULE = [
   { date: "2026-11-14", period: "3교시", course: "재무의이해", sessionNo: 4, type: "offline" },
   { date: "2026-11-14", period: "3교시", course: "일과조직의관리와혁신", sessionNo: 3, type: "offline" },
   { date: "2026-11-14", period: "3교시", course: "글로벌ESG론", sessionNo: 5, type: "offline" },
-  { date: "2026-11-14", period: "4교시", course: "인적자원전략론", sessionNo: 4, type: "offline" },
+  { date: "2026-11-14", period: "4교시", course: "인적자원전략론", sessionNo: 4, type: "offline", professor: "박태윤" }, // 14차 업데이트(26.11.05): 교수 변경 (김안드레아 → 박태윤)
   { date: "2026-11-14", period: "4교시", course: "소비자경험관리", sessionNo: 5, type: "offline" },
   { date: "2026-11-14", period: "4교시", course: "기업재무전략론", sessionNo: 5, type: "offline" },
   // ===== 2026-11-21 =====
@@ -972,7 +972,8 @@ const FALL_SCHEDULE = [
   { date: "2026-11-28", period: "2교시", course: "마케팅관리론(1분반)", sessionNo: 4, type: "offline" },
   { date: "2026-11-28", period: "2교시", course: "글로벌금융시장", sessionNo: 5, type: "offline" },
   { date: "2026-11-28", period: "2교시", course: "빅데이터분석론", sessionNo: 2, type: "offline" }, // 6차 업데이트(26.9.14): 9/19 2교시 → 11/28 2교시로 일정 변경
-  { date: "2026-11-28", period: "3교시", course: "인적자원전략론", sessionNo: 5, type: "offline" },
+  { date: "2026-11-28", period: "2교시", course: "재무제표분석론", sessionNo: 3, type: "offline" }, // 13차 업데이트(26.10.27): 10/31 3교시 → 11/28 2교시로 일정 변경
+  { date: "2026-11-28", period: "3교시", course: "인적자원전략론", sessionNo: 5, type: "offline", professor: "김영상" }, // 14차 업데이트(26.11.05): 교수 변경 (김안드레아 → 김영상)
   { date: "2026-11-28", period: "3교시", course: "조직행동론", sessionNo: 4, type: "offline" },
   { date: "2026-11-28", period: "4교시", course: "마케팅관리론(2분반)", sessionNo: 4, type: "offline" },
   { date: "2026-11-28", period: "4교시", course: "소비자행동론", sessionNo: 4, type: "offline" },
@@ -1081,9 +1082,9 @@ const FALL_QNA = [
   { date: "2026-10-21", period: "저녁", course: "소비자행동론", sessionNo: 1, type: "qna", time: "20:00~21:00" },
   { date: "2026-10-21", period: "저녁", course: "마케팅관리론(2분반)", sessionNo: 2, type: "qna", time: "21:00~22:00" },
   { date: "2026-10-22", period: "저녁", course: "재무제표분석론", sessionNo: 2, type: "qna", time: "20:00~21:00" },
-  { date: "2026-10-22", period: "저녁", course: "조직설계론", sessionNo: 2, type: "qna", time: "21:00~22:00" },
   { date: "2026-10-27", period: "저녁", course: "마케팅관리론(1분반)", sessionNo: 2, type: "qna", time: "19:00~20:00" },
   { date: "2026-10-28", period: "저녁", course: "금융시장과금융기관의변화", sessionNo: 2, type: "qna", time: "20:00~21:00" },
+  { date: "2026-10-29", period: "저녁", course: "조직설계론", sessionNo: 2, type: "qna", time: "21:00~22:00" }, // 10차 업데이트(26.10.12): 10/22 21:00~22:00 → 10/29 21:00~22:00로 일정 변경
   { date: "2026-11-03", period: "저녁", course: "재무회계론", sessionNo: 3, type: "qna", time: "21:00~22:00" },
   { date: "2026-11-04", period: "저녁", course: "소비자행동론", sessionNo: 2, type: "qna", time: "20:00~21:00" },
   { date: "2026-11-05", period: "저녁", course: "핀테크와행동재무", sessionNo: 2, type: "qna", time: "20:00~21:00" },
@@ -1101,10 +1102,11 @@ const FALL_QNA = [
   { date: "2026-11-23", period: "저녁", course: "회계와기업경영", sessionNo: 3, type: "qna", time: "21:00~22:00" },
   { date: "2026-11-24", period: "저녁", course: "경영자를위한데이터분석및통계적사고", sessionNo: 3, type: "qna", time: "19:00~20:00" },
   { date: "2026-11-25", period: "저녁", course: "AI와경영정보", sessionNo: 3, type: "qna", time: "19:00~20:00" },
+  { date: "2026-11-25", period: "저녁", course: "기업재무전략론", sessionNo: 3, type: "qna", time: "20:00~21:00" }, // 15차 업데이트(26.11.16): 12/8 21:00~22:00 → 11/25 20:00~21:00로 일정 변경
   { date: "2026-11-26", period: "저녁", course: "최신정보시스템사례와전략", sessionNo: 3, type: "qna", time: "19:00~20:00" },
-  { date: "2026-11-26", period: "저녁", course: "소비자경험관리", sessionNo: 2, type: "qna", time: "20:00~21:00" },
-  { date: "2026-11-30", period: "저녁", course: "인적자원전략론", sessionNo: 2, type: "qna", time: "19:00~20:00" },
-  { date: "2026-12-02", period: "저녁", course: "인적자원전략론", sessionNo: 3, type: "qna", time: "19:00~20:00" },
+  { date: "2026-11-30", period: "저녁", course: "인적자원전략론", sessionNo: 2, type: "qna", time: "19:00~20:00", professor: "박태윤" }, // 14차 업데이트(26.11.05): 교수 변경 (김안드레아 → 박태윤)
+  { date: "2026-12-02", period: "저녁", course: "인적자원전략론", sessionNo: 3, type: "qna", time: "19:00~20:00", professor: "김영상" }, // 14차 업데이트(26.11.05): 교수 변경 (김안드레아 → 김영상)
+  { date: "2026-12-02", period: "저녁", course: "소비자경험관리", sessionNo: 2, type: "qna", time: "20:00~21:00" }, // 16차 업데이트(26.11.24): 11/26 20:00~21:00 → 12/2 20:00~21:00로 일정 변경
   { date: "2026-12-03", period: "저녁", course: "일과조직의관리와혁신", sessionNo: 3, type: "qna", time: "19:00~20:00" },
   { date: "2026-12-03", period: "저녁", course: "조직행동론", sessionNo: 3, type: "qna", time: "20:00~21:00" },
   { date: "2026-12-07", period: "저녁", course: "회계와경영의사결정", sessionNo: 3, type: "qna", time: "19:00~20:00" },
@@ -1112,7 +1114,6 @@ const FALL_QNA = [
   { date: "2026-12-07", period: "저녁", course: "금융시장과금융기관의변화", sessionNo: 3, type: "qna", time: "21:00~22:00" },
   { date: "2026-12-08", period: "저녁", course: "글로벌ESG론", sessionNo: 3, type: "qna", time: "19:00~20:00" },
   { date: "2026-12-08", period: "저녁", course: "빅데이터분석론", sessionNo: 3, type: "qna", time: "20:00~21:00" },
-  { date: "2026-12-08", period: "저녁", course: "기업재무전략론", sessionNo: 3, type: "qna", time: "21:00~22:00" },
   { date: "2026-12-09", period: "저녁", course: "소비자행동론", sessionNo: 3, type: "qna", time: "20:00~21:00" },
   { date: "2026-12-09", period: "저녁", course: "마케팅믹스론", sessionNo: 3, type: "qna", time: "21:00~22:00" },
   { date: "2026-12-10", period: "저녁", course: "유통관리론", sessionNo: 3, type: "qna", time: "19:00~20:00" },
