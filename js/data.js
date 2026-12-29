@@ -1122,19 +1122,214 @@ const FALL_QNA = [
 ];
 
 // ============================================================
+// 2026년 겨울집중학기 (별도 학기) — 여름집중학기와 동일 형식
+//   · 과목명은 (겨울) 접두사로 정규학기 동명 과목과 구분
+//   · 중간/기말고사는 과목별 시험 시간 반영 (isExam + examType)
+//   · 원본: IMBA_2026 겨울학기 수업시간표.xlsx
+// ============================================================
+const WINTER_COURSES = {
+  "(겨울)글로벌비즈니스협상론": { name: "(겨울)글로벌비즈니스협상론", professor: "김영상", total: 4, color: "#e91e63" },
+  "(겨울)일과조직의관리와혁신": { name: "(겨울)일과조직의관리와혁신", professor: "박태윤", total: 4, color: "#00897b" },
+  "(겨울)유통관리론": { name: "(겨울)유통관리론", professor: "류성민", total: 4, color: "#f57f17" },
+  "(겨울)재무회계론": { name: "(겨울)재무회계론", professor: "최희익", total: 4, color: "#6d4c41" },
+  "(겨울)국제경영론": { name: "(겨울)국제경영론", professor: "김상균", total: 4, color: "#2980b9" },
+  "(겨울)재무제표분석론": { name: "(겨울)재무제표분석론", professor: "최영수", total: 4, color: "#8e44ad" },
+  "(겨울)빅데이터분석론": { name: "(겨울)빅데이터분석론", professor: "변종복", total: 4, color: "#c0392b" },
+  "(겨울)해외글로벌세미나": { name: "(겨울)해외글로벌세미나", professor: "김영한", total: 2, color: "#00838f" },
+};
+
+// 겨울집중학기 — 토요일 오프라인 수업 + 해외글로벌세미나 + 과목별 중간/기말고사
+const WINTER_OFFLINE = [
+  // ===== 12/26 (토) =====
+  { date: "2026-12-26", period: "오전", time: "10:00~11:30", course: "(겨울)글로벌비즈니스협상론", sessionNo: 1, total: 4, type: "offline", winter: true },
+  { date: "2026-12-26", period: "오전", time: "10:00~11:30", course: "(겨울)일과조직의관리와혁신", sessionNo: 1, total: 4, type: "offline", winter: true },
+  { date: "2026-12-26", period: "오전", time: "10:00~12:00", course: "(겨울)유통관리론", sessionNo: 1, total: 4, type: "offline", winter: true },
+  { date: "2026-12-26", period: "오전", time: "11:00~12:30", course: "(겨울)재무회계론", sessionNo: 1, total: 4, type: "offline", winter: true },
+  { date: "2026-12-26", period: "오후", time: "13:00~14:30", course: "(겨울)국제경영론", sessionNo: 1, total: 4, type: "offline", winter: true },
+  { date: "2026-12-26", period: "오후", time: "14:00~17:00", course: "(겨울)해외글로벌세미나", note: "사전학습", sessionNo: 1, total: 2, type: "offline", winter: true, kind: "seminar" },
+  // ===== 01/09 (토) =====
+  { date: "2027-01-09", period: "오전", time: "10:00~11:30", course: "(겨울)재무제표분석론", sessionNo: 1, total: 4, type: "offline", winter: true },
+  { date: "2027-01-09", period: "오전", time: "10:00~11:30", course: "(겨울)빅데이터분석론", sessionNo: 1, total: 4, type: "offline", winter: true },
+  { date: "2027-01-09", period: "오전", time: "10:00~12:00", course: "(겨울)글로벌비즈니스협상론", sessionNo: 2, total: 4, type: "offline", winter: true },
+  { date: "2027-01-09", period: "오전", time: "10:00~12:00", course: "(겨울)유통관리론", sessionNo: 2, total: 4, type: "offline", winter: true },
+  { date: "2027-01-09", period: "오전", time: "10:00~12:00", course: "(겨울)일과조직의관리와혁신", sessionNo: 2, total: 4, type: "offline", winter: true },
+  { date: "2027-01-09", period: "오후", time: "13:00~15:00", course: "(겨울)재무제표분석론", sessionNo: 2, total: 4, type: "offline", winter: true },
+  { date: "2027-01-09", period: "오후", time: "13:00~15:00", course: "(겨울)국제경영론", sessionNo: 2, total: 4, type: "offline", winter: true },
+  { date: "2027-01-09", period: "오후", time: "13:00~15:00", course: "(겨울)재무회계론", sessionNo: 2, total: 4, type: "offline", winter: true },
+  { date: "2027-01-09", period: "오후", time: "13:00~15:00", course: "(겨울)빅데이터분석론", sessionNo: 2, total: 4, type: "offline", winter: true },
+  // ===== 01/16 (토) =====
+  { date: "2027-01-16", period: "시험", time: "10:00~11:00", course: "(겨울)글로벌비즈니스협상론", type: "offline", isExam: true, examType: "midterm" },
+  { date: "2027-01-16", period: "시험", time: "10:00~11:00", course: "(겨울)빅데이터분석론", type: "offline", isExam: true, examType: "midterm" },
+  { date: "2027-01-16", period: "시험", time: "10:00~11:00", course: "(겨울)유통관리론", type: "offline", isExam: true, examType: "midterm" },
+  { date: "2027-01-16", period: "시험", time: "10:00~11:00", course: "(겨울)일과조직의관리와혁신", type: "offline", isExam: true, examType: "midterm" },
+  { date: "2027-01-16", period: "시험", time: "11:30~12:30", course: "(겨울)국제경영론", type: "offline", isExam: true, examType: "midterm" },
+  { date: "2027-01-16", period: "시험", time: "11:30~12:30", course: "(겨울)재무제표분석론", type: "offline", isExam: true, examType: "midterm" },
+  { date: "2027-01-16", period: "시험", time: "11:30~12:30", course: "(겨울)재무회계론", type: "offline", isExam: true, examType: "midterm" },
+  // ===== 01/23 (토) =====
+  { date: "2027-01-23", period: "오전", time: "10:00~12:00", course: "(겨울)글로벌비즈니스협상론", sessionNo: 3, total: 4, type: "offline", winter: true },
+  { date: "2027-01-23", period: "오전", time: "10:00~12:00", course: "(겨울)유통관리론", sessionNo: 3, total: 4, type: "offline", winter: true },
+  { date: "2027-01-23", period: "오전", time: "10:00~12:00", course: "(겨울)국제경영론", sessionNo: 3, total: 4, type: "offline", winter: true },
+  { date: "2027-01-23", period: "오전", time: "10:00~12:00", course: "(겨울)일과조직의관리와혁신", sessionNo: 3, total: 4, type: "offline", winter: true },
+  { date: "2027-01-23", period: "오후", time: "13:00~15:00", course: "(겨울)재무제표분석론", sessionNo: 3, total: 4, type: "offline", winter: true },
+  { date: "2027-01-23", period: "오후", time: "13:00~15:00", course: "(겨울)국제경영론", sessionNo: 4, total: 4, type: "offline", winter: true },
+  { date: "2027-01-23", period: "오후", time: "13:00~15:00", course: "(겨울)재무회계론", sessionNo: 3, total: 4, type: "offline", winter: true },
+  { date: "2027-01-23", period: "오후", time: "13:00~15:00", course: "(겨울)빅데이터분석론", sessionNo: 3, total: 4, type: "offline", winter: true },
+  // ===== 01/30 (토) =====
+  { date: "2027-01-30", period: "오전", time: "10:00~12:00", course: "(겨울)글로벌비즈니스협상론", sessionNo: 4, total: 4, type: "offline", winter: true },
+  { date: "2027-01-30", period: "오전", time: "10:00~12:00", course: "(겨울)일과조직의관리와혁신", sessionNo: 4, total: 4, type: "offline", winter: true },
+  { date: "2027-01-30", period: "오전", time: "11:00~12:30", course: "(겨울)유통관리론", sessionNo: 4, total: 4, type: "offline", winter: true },
+  { date: "2027-01-30", period: "오후", time: "13:00~15:00", course: "(겨울)재무제표분석론", sessionNo: 4, total: 4, type: "offline", winter: true },
+  { date: "2027-01-30", period: "오후", time: "13:00~15:00", course: "(겨울)재무회계론", sessionNo: 4, total: 4, type: "offline", winter: true },
+  { date: "2027-01-30", period: "오후", time: "13:00~15:00", course: "(겨울)빅데이터분석론", sessionNo: 4, total: 4, type: "offline", winter: true },
+  // ===== 02/13 (토) =====
+  { date: "2027-02-13", period: "시험", time: "10:00~11:00", course: "(겨울)국제경영론", type: "offline", isExam: true, examType: "final" },
+  { date: "2027-02-13", period: "시험", time: "10:00~11:00", course: "(겨울)재무제표분석론", type: "offline", isExam: true, examType: "final" },
+  { date: "2027-02-13", period: "시험", time: "10:00~11:00", course: "(겨울)재무회계론", type: "offline", isExam: true, examType: "final" },
+  { date: "2027-02-13", period: "시험", time: "11:30~12:30", course: "(겨울)글로벌비즈니스협상론", type: "offline", isExam: true, examType: "final" },
+  { date: "2027-02-13", period: "시험", time: "11:30~12:30", course: "(겨울)빅데이터분석론", type: "offline", isExam: true, examType: "final" },
+  { date: "2027-02-13", period: "시험", time: "11:30~12:30", course: "(겨울)유통관리론", type: "offline", isExam: true, examType: "final" },
+  { date: "2027-02-13", period: "시험", time: "11:30~12:30", course: "(겨울)일과조직의관리와혁신", type: "offline", isExam: true, examType: "final" },
+  { date: "2027-02-13", period: "오후", time: "14:00~16:00", course: "(겨울)해외글로벌세미나", note: "사후발표", sessionNo: 2, total: 2, type: "offline", winter: true, kind: "seminar" },
+];
+
+// 겨울집중학기 — 평일 저녁 화상 Q&A 수업
+const WINTER_QNA = [
+  { date: "2026-12-21", period: "저녁", time: "19:00~20:00", course: "(겨울)글로벌비즈니스협상론", sessionNo: 1, total: 3, type: "qna", winter: true },
+  { date: "2026-12-23", period: "저녁", time: "20:00~21:00", course: "(겨울)유통관리론", sessionNo: 1, total: 3, type: "qna", winter: true },
+  { date: "2026-12-28", period: "저녁", time: "19:00~20:00", course: "(겨울)일과조직의관리와혁신", sessionNo: 1, total: 3, type: "qna", winter: true },
+  { date: "2026-12-29", period: "저녁", time: "19:00~20:00", course: "(겨울)국제경영론", sessionNo: 1, total: 3, type: "qna", winter: true },
+  { date: "2027-01-11", period: "저녁", time: "19:00~20:00", course: "(겨울)글로벌비즈니스협상론", sessionNo: 2, total: 3, type: "qna", winter: true },
+  { date: "2027-01-11", period: "저녁", time: "19:00~20:00", course: "(겨울)일과조직의관리와혁신", sessionNo: 2, total: 3, type: "qna", winter: true },
+  { date: "2027-01-12", period: "저녁", time: "19:00~20:00", course: "(겨울)재무제표분석론", sessionNo: 1, total: 3, type: "qna", winter: true },
+  { date: "2027-01-13", period: "저녁", time: "19:00~20:00", course: "(겨울)빅데이터분석론", sessionNo: 1, total: 3, type: "qna", winter: true },
+  { date: "2027-01-13", period: "저녁", time: "21:00~22:00", course: "(겨울)재무회계론", sessionNo: 1, total: 3, type: "qna", winter: true },
+  { date: "2027-01-14", period: "저녁", time: "19:00~20:00", course: "(겨울)재무제표분석론", sessionNo: 2, total: 3, type: "qna", winter: true },
+  { date: "2027-01-19", period: "저녁", time: "19:00~20:00", course: "(겨울)국제경영론", sessionNo: 2, total: 3, type: "qna", winter: true },
+  { date: "2027-01-20", period: "저녁", time: "21:00~22:00", course: "(겨울)재무회계론", sessionNo: 2, total: 3, type: "qna", winter: true },
+  { date: "2027-01-22", period: "저녁", time: "19:00~20:00", course: "(겨울)유통관리론", sessionNo: 2, total: 3, type: "qna", winter: true },
+  { date: "2027-01-27", period: "저녁", time: "19:00~20:00", course: "(겨울)빅데이터분석론", sessionNo: 2, total: 3, type: "qna", winter: true },
+  { date: "2027-01-27", period: "저녁", time: "21:00~22:00", course: "(겨울)재무회계론", sessionNo: 3, total: 3, type: "qna", winter: true },
+  { date: "2027-01-29", period: "저녁", time: "19:00~20:00", course: "(겨울)일과조직의관리와혁신", sessionNo: 3, total: 3, type: "qna", winter: true },
+  { date: "2027-02-01", period: "저녁", time: "19:00~20:00", course: "(겨울)글로벌비즈니스협상론", sessionNo: 3, total: 3, type: "qna", winter: true },
+  { date: "2027-02-02", period: "저녁", time: "19:00~20:00", course: "(겨울)국제경영론", sessionNo: 3, total: 3, type: "qna", winter: true },
+  { date: "2027-02-03", period: "저녁", time: "19:00~20:00", course: "(겨울)빅데이터분석론", sessionNo: 3, total: 3, type: "qna", winter: true },
+  { date: "2027-02-04", period: "저녁", time: "19:00~20:00", course: "(겨울)재무제표분석론", sessionNo: 3, total: 3, type: "qna", winter: true },
+  { date: "2027-02-11", period: "저녁", time: "19:00~20:00", course: "(겨울)유통관리론", sessionNo: 3, total: 3, type: "qna", winter: true },
+];
+
+// 겨울집중학기 원우 수강 명단 (46기2학기겨울 수강내역_명단 반영, 각 원우 1과목 수강)
+// location/company 는 46기 기존 명단과 동일 인물 기준
+const WINTER_STUDENTS = [
+  { name: "강병희", location: "국내", company: "GS리테일", courses: ["(겨울)유통관리론"] },
+  { name: "고세진", location: "베트남", company: "서흥베트남", courses: ["(겨울)유통관리론"] },
+  { name: "공부석", location: "국내", company: "현대모비스", courses: ["(겨울)해외글로벌세미나"] },
+  { name: "김나영", location: "국내", company: "주식회사 당근마켓", courses: ["(겨울)해외글로벌세미나"] },
+  { name: "김대억", location: "국내", company: "국민은행", courses: ["(겨울)재무회계론"] },
+  { name: "김대열", location: "국내", company: "포스코인터내셔널", courses: ["(겨울)글로벌비즈니스협상론"] },
+  { name: "김덕현", location: "국내", company: "㈜스페이스애드", courses: ["(겨울)해외글로벌세미나"] },
+  { name: "김동훈", location: "국내", company: "일진글로벌홀딩스", courses: ["(겨울)해외글로벌세미나"] },
+  { name: "김민석", location: "국내", company: "㈜그라비티", courses: ["(겨울)빅데이터분석론"] },
+  { name: "김성원", location: "국내", company: "㈜올라운드컴퍼니즈", courses: ["(겨울)일과조직의관리와혁신"] },
+  { name: "김수현", location: "국내", company: "중앙신협", courses: ["(겨울)일과조직의관리와혁신"] },
+  { name: "김승인", location: "국내", company: "레고랜드코리아", courses: ["(겨울)국제경영론"] },
+  { name: "김은정", location: "홍콩", company: "A-One Toys Limited", courses: ["(겨울)해외글로벌세미나"] },
+  { name: "김준석", location: "국내", company: "CoupangFS", courses: ["(겨울)글로벌비즈니스협상론"] },
+  { name: "김준표", location: "국내", company: "포스코인터내셔널", courses: ["(겨울)유통관리론"] },
+  { name: "김지홍", location: "국내", company: "현대위아", courses: ["(겨울)빅데이터분석론"] },
+  { name: "김진수", location: "국내", company: "시흥도시공사", courses: ["(겨울)해외글로벌세미나"] },
+  { name: "김초원", location: "국내", company: "한화솔루션 주식회사", courses: ["(겨울)일과조직의관리와혁신"] },
+  { name: "김현석", location: "국내", company: "포스코인터내셔널", courses: ["(겨울)빅데이터분석론"] },
+  { name: "김호중", location: "미국", company: "주식회사 진이어스", courses: ["(겨울)일과조직의관리와혁신"] },
+  { name: "노새암", location: "국내", company: "주식회사 로웨인", courses: ["(겨울)일과조직의관리와혁신"] },
+  { name: "문재웅", location: "국내", company: "에드워드코리아(Atlas Copco)", courses: ["(겨울)글로벌비즈니스협상론"] },
+  { name: "박병규", location: "국내", company: "우리투자증권", courses: ["(겨울)일과조직의관리와혁신"] },
+  { name: "박상현", location: "국내", company: "풍림무약㈜", courses: ["(겨울)글로벌비즈니스협상론"] },
+  { name: "박선용", location: "국내", company: "㈜에스씨케이컴퍼니", courses: ["(겨울)일과조직의관리와혁신"] },
+  { name: "박재완", location: "국내", company: "두산건설(주)", courses: ["(겨울)재무회계론"] },
+  { name: "박정호", location: "태국", company: "엘브이엠씨홀딩스", courses: ["(겨울)글로벌비즈니스협상론"] },
+  { name: "박준녕", location: "국내", company: "GS리테일", courses: ["(겨울)일과조직의관리와혁신"] },
+  { name: "박충혁", location: "국내", company: "DB증권", courses: ["(겨울)일과조직의관리와혁신"] },
+  { name: "박태현", location: "국내", company: "한국어촌어항공단", courses: ["(겨울)일과조직의관리와혁신"] },
+  { name: "박현진", location: "국내", company: "웅진씽크빅", courses: ["(겨울)유통관리론"] },
+  { name: "배선유", location: "국내", company: "이알플러스", courses: ["(겨울)일과조직의관리와혁신"] },
+  { name: "설윤호", location: "국내", company: "㈜쿠팡", courses: ["(겨울)국제경영론"] },
+  { name: "성원", location: "국내", company: "스타빌루스", courses: ["(겨울)재무제표분석론"] },
+  { name: "손여울", location: "베트남", company: "KOTITI시험연구원 베트남 법인", courses: ["(겨울)해외글로벌세미나"] },
+  { name: "손일권", location: "국내", company: "포스코인터내셔널", courses: ["(겨울)글로벌비즈니스협상론"] },
+  { name: "신윤경", location: "국내", company: "동아약국", courses: ["(겨울)해외글로벌세미나"] },
+  { name: "신은옥", location: "국내", company: "젠엑시스㈜", courses: ["(겨울)일과조직의관리와혁신"] },
+  { name: "신지윤", location: "국내", company: "대상주식회사", courses: ["(겨울)재무회계론"] },
+  { name: "안준형", location: "국내", company: "㈜디윅스", courses: ["(겨울)해외글로벌세미나"] },
+  { name: "오경수", location: "국내", company: "㈜이마트", courses: ["(겨울)해외글로벌세미나"] },
+  { name: "우인식", location: "국내", company: "KGC한국인삼공사", courses: ["(겨울)해외글로벌세미나"] },
+  { name: "우정환", location: "국내", company: "하이트진로㈜", courses: ["(겨울)재무회계론"] },
+  { name: "유지호", location: "국내", company: "㈜포스코인터내셔널", courses: ["(겨울)글로벌비즈니스협상론"] },
+  { name: "윤미래", location: "국내", company: "맥케인", courses: ["(겨울)국제경영론"] },
+  { name: "윤옥", location: "국내", company: "허드슨첨단소재 주식회사", courses: ["(겨울)재무회계론"] },
+  { name: "윤용상", location: "국내", company: "㈜에스비티엘첨단소재", courses: ["(겨울)해외글로벌세미나"] },
+  { name: "윤정호", location: "중국", company: "선옌디자인(북경선옌건설공정유한회사)", courses: ["(겨울)해외글로벌세미나"] },
+  { name: "윤지목", location: "국내", company: "SK바이오팜", courses: ["(겨울)글로벌비즈니스협상론"] },
+  { name: "이규영", location: "국내", company: "GE HealthCare / APAC", courses: ["(겨울)글로벌비즈니스협상론"] },
+  { name: "이민재", location: "국내", company: "가톨릭출판사", courses: ["(겨울)빅데이터분석론"] },
+  { name: "이상용", location: "국내", company: "메리츠증권", courses: ["(겨울)재무회계론"] },
+  { name: "이성우", location: "국내", company: "삼성전자", courses: ["(겨울)해외글로벌세미나"] },
+  { name: "이승규", location: "국내", company: "삼성전자주식회사", courses: ["(겨울)유통관리론"] },
+  { name: "이웅호", location: "국내", company: "HLB생명과학", courses: ["(겨울)해외글로벌세미나"] },
+  { name: "이장우", location: "국내", company: "포스코인터내셔널", courses: ["(겨울)일과조직의관리와혁신"] },
+  { name: "이재웅", location: "국내", company: "신한은행", courses: ["(겨울)일과조직의관리와혁신"] },
+  { name: "이준선", location: "국내", company: "(사)대한전기협회", courses: ["(겨울)글로벌비즈니스협상론"] },
+  { name: "이지훈", location: "국내", company: "LX판토스", courses: ["(겨울)글로벌비즈니스협상론"] },
+  { name: "이진훈", location: "국내", company: "㈜신세계 I&C", courses: ["(겨울)재무회계론"] },
+  { name: "이태윤", location: "국내", company: "㈜포스코인터내셔널", courses: ["(겨울)글로벌비즈니스협상론"] },
+  { name: "이현영", location: "국내", company: "(사)한국ESG경영개발원", courses: ["(겨울)일과조직의관리와혁신"] },
+  { name: "이화수", location: "국내", company: "삼성전자", courses: ["(겨울)유통관리론"] },
+  { name: "임도헌", location: "국내", company: "채널A", courses: ["(겨울)글로벌비즈니스협상론"] },
+  { name: "장연주", location: "국내", company: "㈜풀무원", courses: ["(겨울)해외글로벌세미나"] },
+  { name: "정동원", location: "국내", company: "홈앤쇼핑", courses: ["(겨울)재무회계론"] },
+  { name: "정명환", location: "국내", company: "㈜바이오노트", courses: ["(겨울)글로벌비즈니스협상론"] },
+  { name: "정수정", location: "국내", company: "신원", courses: ["(겨울)해외글로벌세미나"] },
+  { name: "정윤철", location: "국내", company: "㈜신세계 I&C", courses: ["(겨울)빅데이터분석론"] },
+  { name: "조근행", location: "국내", company: "COUPANG", courses: ["(겨울)해외글로벌세미나"] },
+  { name: "조승희", location: "국내", company: "삼성바이오로직스", courses: ["(겨울)글로벌비즈니스협상론"] },
+  { name: "조웅기", location: "국내", company: "유니버설 뮤직 코리아", courses: ["(겨울)빅데이터분석론"] },
+  { name: "주성배", location: "국내", company: "삼성전자", courses: ["(겨울)일과조직의관리와혁신"] },
+  { name: "주현정", location: "국내", company: "㈜위대한상상", courses: ["(겨울)해외글로벌세미나"] },
+  { name: "지승열", location: "국내", company: "차봇모빌리티㈜", courses: ["(겨울)국제경영론"] },
+  { name: "천우성", location: "국내", company: "삼성전자 MX 사업부", courses: ["(겨울)유통관리론"] },
+  { name: "최승규", location: "국내", company: "HS효성인포메이션시스템", courses: ["(겨울)재무제표분석론"] },
+  { name: "최승수", location: "국내", company: "삼성물산 상사부문", courses: ["(겨울)해외글로벌세미나"] },
+  { name: "최영렬", location: "국내", company: "엘앤에프", courses: ["(겨울)일과조직의관리와혁신"] },
+  { name: "최정욱", location: "국내", company: "iM뱅크", courses: ["(겨울)일과조직의관리와혁신"] },
+  { name: "최홍석", location: "국내", company: "㈜에스투더블유", courses: ["(겨울)재무회계론"] },
+  { name: "한보미", location: "국내", company: "9988병원", courses: ["(겨울)해외글로벌세미나"] },
+  { name: "한창훈", location: "국내", company: "㈜포스코인터내셔널", courses: ["(겨울)유통관리론"] },
+  { name: "허문수", location: "중국", company: "SK hynix 반도체", courses: ["(겨울)국제경영론"] },
+  { name: "허석", location: "이탈리아 / 밀라노", company: "㈜바람인터내셔날", courses: ["(겨울)글로벌비즈니스협상론"] },
+  { name: "허영준", location: "국내", company: "㈜실리콘마이터스", courses: ["(겨울)재무회계론"] },
+  { name: "현용범", location: "국내", company: "풍림무약주식회사", courses: ["(겨울)재무회계론"] },
+  { name: "홍성민", location: "국내", company: "㈜이녹스첨단소재", courses: ["(겨울)빅데이터분석론"] },
+  { name: "황진엽", location: "국내", company: "라메르유한회사", courses: ["(겨울)해외글로벌세미나"] },
+];
+
+// ============================================================
 // 학기 전환 — 활성 데이터셋
 //   app.js 전반은 아래 활성 바인딩(COURSES/SCHEDULE_DATA/QNA_SCHEDULE/STUDENTS)을 참조한다.
-//   상단 토글에서 applySemester('spring'|'summer'|'fall') 호출 시 통째로 교체되어 학기 데이터가 섞이지 않는다.
+//   상단 토글에서 applySemester('spring'|'summer'|'fall'|'winter') 호출 시 통째로 교체되어 학기 데이터가 섞이지 않는다.
 // ============================================================
-let SEMESTER      = 'fall';          // 'spring' | 'summer' | 'fall'
-let COURSES       = FALL_COURSES;
-let SCHEDULE_DATA = FALL_SCHEDULE;
-let QNA_SCHEDULE  = FALL_QNA;
-let STUDENTS      = FALL_STUDENTS;
+let SEMESTER      = 'winter';        // 'spring' | 'summer' | 'fall' | 'winter'
+let COURSES       = WINTER_COURSES;
+let SCHEDULE_DATA = WINTER_OFFLINE;
+let QNA_SCHEDULE  = WINTER_QNA;
+let STUDENTS      = WINTER_STUDENTS;
 
 function applySemester(sem) {
-  SEMESTER = (sem === 'summer' || sem === 'fall' || sem === 'spring') ? sem : 'fall';
-  if (SEMESTER === 'summer') {
+  SEMESTER = ['spring', 'summer', 'fall', 'winter'].includes(sem) ? sem : 'winter';
+  if (SEMESTER === 'winter') {
+    COURSES       = WINTER_COURSES;
+    SCHEDULE_DATA = WINTER_OFFLINE;   // 토요일 오프라인 + 해외글로벌세미나 + 과목별 중간/기말고사
+    QNA_SCHEDULE  = WINTER_QNA;
+    STUDENTS      = WINTER_STUDENTS;
+  } else if (SEMESTER === 'summer') {
     COURSES       = SUMMER_COURSES;
     SCHEDULE_DATA = SUMMER_OFFLINE;   // 토요일 오프라인 + 해외글로벌세미나 + 중간/기말고사
     QNA_SCHEDULE  = SUMMER_QNA;

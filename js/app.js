@@ -44,13 +44,16 @@ document.addEventListener('DOMContentLoaded', () => {
   initStatsTab();
   initDateQueryTab();
 
-  // 기본 학기: 2026 2학기 (데이터/상태/라벨/토글 일괄 적용)
-  switchSemester('fall');
+  // 기본 학기: 2026 겨울집중학기 (데이터/상태/라벨/토글 일괄 적용)
+  switchSemester(DEFAULT_SEMESTER);
 });
+
+// 사이트 기본(디폴트) 학기
+const DEFAULT_SEMESTER = 'winter';
 
 // 로고 클릭 → 사이트 초기 화면으로 복귀 (외부 이동 없이 기본 학기 + 기본 탭)
 window.goHome = function() {
-  switchSemester('fall');                   // 기본 학기 + 상태/렌더 초기화
+  switchSemester(DEFAULT_SEMESTER);         // 기본 학기 + 상태/렌더 초기화
   const homeBtn = document.querySelector('.tab-btn[data-tab="timetable"]');
   if (homeBtn) homeBtn.click();              // 기본 탭(전체 시간표) 활성화
   window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -78,7 +81,7 @@ window.switchSemester = function(sem) {
   state.calFilter           = 'all';
   state.currentMode         = 'list';
   state.calendarYear        = 2026;
-  state.calendarMonth       = applied === 'summer' ? 5 : applied === 'fall' ? 8 : 2;   // 여름=6월, 2학기=9월, 1학기=3월
+  state.calendarMonth       = applied === 'winter' ? 11 : applied === 'summer' ? 5 : applied === 'fall' ? 8 : 2;   // 겨울=12월, 여름=6월, 2학기=9월, 1학기=3월
 
   // 타입 필터 버튼 UI 초기화
   document.querySelectorAll('.type-filter .filter-btn').forEach(b =>
@@ -114,14 +117,19 @@ window.switchSemester = function(sem) {
   window.scrollTo({ top: 0, behavior: 'smooth' });
 };
 
+const SEMESTER_NAMES = {
+  spring: '2026년 1학기',
+  summer: '2026년 여름집중학기',
+  fall:   '2026년 2학기',
+  winter: '2026년 겨울집중학기',
+};
+
 function updateSemesterLabels(sem) {
-  const nameMap  = { spring: '2026년 1학기', summer: '2026년 여름집중학기', fall: '2026년 2학기' };
-  const badgeMap = { spring: '2026학년도 1학기', summer: '2026학년도 여름집중학기', fall: '2026학년도 2학기' };
-  const label = nameMap[sem] || nameMap.fall;
+  const label = SEMESTER_NAMES[sem] || SEMESTER_NAMES[DEFAULT_SEMESTER];
   const sub   = document.querySelector('.header-titles p');
   const badge = document.querySelector('.badge-semester');
   if (sub)   sub.textContent   = `${label} 수업 시간표`;
-  if (badge) badge.textContent = badgeMap[sem] || badgeMap.fall;
+  if (badge) badge.textContent = label.replace('년 ', '학년도 ');
   document.title = `SKKU IMBA 46기 | ${label} 수업 시간표`;
 }
 
@@ -138,7 +146,8 @@ function resetDateQueryForSemester(sem) {
   if (slots)    slots.innerHTML = '<span class="dq-timeslot-hint">먼저 날짜를 선택하세요</span>';
 
   if (input) {
-    if (sem === 'summer')    { input.min = '2026-06-20'; input.max = '2026-08-10'; }
+    if (sem === 'winter')      { input.min = '2026-12-19'; input.max = '2027-02-15'; }
+    else if (sem === 'summer') { input.min = '2026-06-20'; input.max = '2026-08-10'; }
     else if (sem === 'fall') { input.min = '2026-08-31'; input.max = '2026-12-12'; }
     else                     { input.min = '2026-03-01'; input.max = '2026-06-30'; }
   }
@@ -203,6 +212,11 @@ function getCurrentYm() {
 function getWeekNumber(dateStr) {
   const d = new Date(dateStr + 'T00:00:00');
   const WEEK = 7 * 24 * 60 * 60 * 1000;
+  // 겨울집중학기(12/21~)는 별도 주차 체계 (12/21 월요일 기준)
+  const winterStart = new Date('2026-12-21T00:00:00');
+  if (d >= winterStart) {
+    return Math.floor((d - winterStart) / WEEK) + 1;
+  }
   // 2026 2학기(8/31~)는 별도 주차 체계 (8/31 월요일 기준)
   const fallStart = new Date('2026-08-31T00:00:00');
   if (d >= fallStart) {
@@ -465,7 +479,7 @@ function renderStudentList() {
 
   if (students.length === 0) {
     const msg = (STUDENTS.length === 0)
-      ? '<i class="fas fa-user-clock" style="font-size:22px;display:block;margin-bottom:8px;opacity:.5"></i>여름집중학기 원우 수강 명단은<br>준비 중입니다'
+      ? '<i class="fas fa-user-clock" style="font-size:22px;display:block;margin-bottom:8px;opacity:.5"></i>' + (SEMESTER_NAMES[SEMESTER] || '').replace('2026년 ', '') + ' 원우 수강 명단은<br>준비 중입니다'
       : '검색 결과 없음';
     list.innerHTML = `<div style="padding:24px;text-align:center;color:#8a9ab0;font-size:13px;line-height:1.6;">${msg}</div>`;
     return;
@@ -996,7 +1010,7 @@ function renderCalDateView(items, studentNames) {
   return html;
 }
 
-// 여름집중학기 전용 카드 렌더 (1학기와 동일하게 전체 인원/선택 원우 칩 표시)
+// 여름·겨울집중학기 전용 카드 렌더 (1학기와 동일하게 전체 인원/선택 원우 칩 표시)
 function renderSummerItem(item, studentNames) {
   // 중간/기말고사 (과목별 수강 데이터 없음 → 인원/칩 미표시)
   if (item.kind === 'exam') {
@@ -1007,14 +1021,14 @@ function renderSummerItem(item, studentNames) {
       </div>
       <div class="schedule-item-content">
         <div class="course-name-label exam-label"><i class="fas fa-file-alt"></i> ${item.course}</div>
-        <div class="professor-label" style="color:#c0392b;opacity:0.8"><i class="fas fa-graduation-cap"></i> 여름집중학기</div>
+        <div class="professor-label" style="color:#c0392b;opacity:0.8"><i class="fas fa-graduation-cap"></i> ${(SEMESTER_NAMES[SEMESTER] || '').replace('2026년 ', '')}</div>
       </div>
       <span class="type-badge exam"><i class="fas fa-file-alt"></i> 시험</span>
     </div>`;
   }
 
   // 공통: 전체 수강 인원 + 선택된 원우 칩 (1학기와 동일)
-  const info        = (typeof SUMMER_COURSES !== 'undefined' && SUMMER_COURSES[item.course]) || { professor: '-' };
+  const info        = COURSES[item.course] || { professor: '-' };
   const allStudents = STUDENTS.filter(s => s.courses.includes(item.course));
   const shownStudents = studentNames
     ? STUDENTS.filter(s => studentNames.includes(s.name) && s.courses.includes(item.course))
@@ -1036,7 +1050,7 @@ function renderSummerItem(item, studentNames) {
         <div class="course-name-label si-clickable" onclick="toggleCourseStudentPopup(event, '${safeCourseName}')">
           <i class="fas fa-globe"></i> ${item.course} <i class="fas fa-users tt-students-icon"></i>
         </div>
-        <div class="professor-label"><i class="fas fa-user-tie"></i> ${info.professor} 교수 · 해외글로벌세미나${sub}</div>
+        <div class="professor-label"><i class="fas fa-user-tie"></i> ${info.professor && info.professor !== '-' ? info.professor + ' 교수 · ' : ''}해외글로벌세미나${sub}</div>
         <div class="session-label">${item.sessionNo}/${item.total}회차 · 전체 ${allStudents.length}명</div>
         ${studentTags}
       </div>
@@ -1063,7 +1077,7 @@ function renderSummerItem(item, studentNames) {
 }
 
 function renderScheduleItem(item, studentNames) {
-  if (item.summer) return renderSummerItem(item, studentNames);
+  if (item.summer || item.winter) return renderSummerItem(item, studentNames);
   // 시험(중간/기말고사) 특수 처리
   if (item.isExam) {
     const course   = COURSES[item.course] || { professor: '-' };
@@ -1352,7 +1366,7 @@ function renderTimetable() {
 
 // 전체 시간표 전용 아이템 렌더 (수강생 chip 없이, 전체 인원 클릭으로 팝업)
 function renderTimetableItem(item) {
-  if (item.summer) return renderSummerItem(item);
+  if (item.summer || item.winter) return renderSummerItem(item);
   // 시험 처리
   if (item.isExam) {
     const course    = COURSES[item.course] || { professor: '-' };
@@ -2154,7 +2168,8 @@ function initDateQueryTab() {
 function renderDqTimeslots(dateStr) {
   const timeslotEl = document.getElementById('dqTimeslots');
   // 그룹/시간 없는 시험(여름 중간·기말고사)은 시간대 선택 대상에서 제외
-  const allItems   = [...SCHEDULE_DATA, ...QNA_SCHEDULE].filter(s => s.date === dateStr && !(s.isExam && !s.examGroup));
+  //  (겨울집중학기처럼 그룹 없이 과목별 시험 시간이 있는 경우는 포함)
+  const allItems   = [...SCHEDULE_DATA, ...QNA_SCHEDULE].filter(s => s.date === dateStr && !(s.isExam && !s.examGroup && !s.time));
 
   if (!allItems.length) {
     timeslotEl.innerHTML = `<span class="dq-timeslot-hint" style="color:#e74c3c"><i class="fas fa-calendar-times"></i> 해당 날짜에 수업이 없습니다</span>`;
@@ -2190,14 +2205,14 @@ function renderDqTimeslots(dateStr) {
     allItems.filter(s => s.isExam).forEach(item => {
       const timeStr = item.time || '';
       if (!groupByTime[timeStr]) groupByTime[timeStr] = { groups: new Set(), start: timeStr.split('~')[0] || '99:99' };
-      groupByTime[timeStr].groups.add(item.examGroup);
+      if (item.examGroup) groupByTime[timeStr].groups.add(item.examGroup);
     });
 
     const examSlots = Object.entries(groupByTime)
       .sort((a, b) => a[1].start.localeCompare(b[1].start))
       .map(([timeStr, info]) => ({
         period:  '전교시',
-        label:   [...info.groups].sort().join('/') + '그룹',
+        label:   info.groups.size ? [...info.groups].sort().join('/') + '그룹' : getExamLabel(allItems.find(i => i.isExam)),
         time:    timeStr,
         start:   info.start,
         isExam:  true,
@@ -2348,7 +2363,7 @@ function renderDqResult(dateStr, selectedSlots) {
         <div class="dq-course-top">
           <div class="dq-course-info">
             <span class="dq-course-name" style="color:#c0392b" onclick="showCourseDetail('${item.course.replace(/'/g,"\\'")}')">${item.course}</span>
-            <span class="dq-course-prof"><i class="fas fa-user-tie"></i> ${course.professor} 교수 · ${item.examGroup}그룹 ${item.time}</span>
+            <span class="dq-course-prof"><i class="fas fa-user-tie"></i> ${course.professor} 교수 · ${item.examGroup ? item.examGroup + '그룹 ' : ''}${item.time}</span>
           </div>
           <div class="dq-course-badges">${examBadge}<span class="dq-enroll-count"><i class="fas fa-users"></i> ${enrolled.length}명</span></div>
         </div>
